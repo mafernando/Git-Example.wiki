@@ -60,7 +60,7 @@ Then start the posgresql service:
 service postgresql start
 ```
 
-## Create Jellyfish PostgreqSQL Database and User
+## Create Jellyfish PostgreqSQL DB and User
 
 Change to the postgres user:
 ````shell
