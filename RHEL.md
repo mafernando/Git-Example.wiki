@@ -110,8 +110,7 @@ Check out rbenv into `~/.rbenv`:
     $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
     ~~~
 
-Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv`:
-   command-line utility.
+Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv` command-line utility:
 
     ~~~ sh
     $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
