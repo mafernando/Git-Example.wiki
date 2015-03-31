@@ -1,1 +1,216 @@
-Welcome to the Git-Example wiki!
+- [ ] Follow instructions [here](https://github.com/projectjellyfish/api/blob/master/INSTALL-RHEL.md)
+
+--
+
+## Login
+
+Open terminal and login as root:
+
+```shell
+su -
+```
+
+## Create Jellyfish User
+
+Add a jellyfish system user:
+
+```shell
+sudo useradd jellyfish
+```
+
+Unlock user by issuing the passwd command to assign a password:
+
+```shell
+passwd jellyfish
+```
+
+
+## Install Pre-Requisites
+
+```shell
+yum install git
+yum install gcc-c++ patch readline readline-devel zlib zlib-devel
+yum install libyaml-devel libffi-devel openssl-devel make
+yum install bzip2 autoconf automake libtool bison iconv-devel
+yum install sqlite-devel
+```
+
+## Setup PostgreqSQL
+
+Install postgres: 
+
+```shell
+yum install postgresql-server
+```
+
+From [PostgreSQL Post-Install](http://www.postgresql.org/download/linux/redhat/) guide:
+
+<table><tr><td><i>Due to policies for Red Hat family distributions, the PostgreSQL installation will not be enabled for automatic start or have the database initialized automatically. To make your database installation complete, you need to perform these two steps</i></td></tr></table>
+
+So run the following lines:
+
+```shell
+service postgresql initdb
+chkconfig postgresql on
+```
+
+Then start the posgresql service:
+
+```shell
+service postgresql start
+```
+
+## Create Jellyfish PostgreqSQL Database and User
+
+Change to the postgres user:
+````shell
+su - postgres
+````
+
+Connect to the database server :
+````shell
+psql
+````
+
+Add the jellyfish database user (set your password to something very secure):
+````
+postgres=# CREATE USER jellyfish WITH PASSWORD 'myPassword';
+````
+
+Create the jellyfish database:
+````
+postgres=# CREATE DATABASE jellyfish;
+````
+
+Grant the jellyfish user access to the jellyfish database:
+````
+postgres=# GRANT ALL PRIVILEGES ON DATABASE jellyfish to jellyfish;
+````
+
+Exit postgres:
+
+````
+postgres=# /q
+````
+
+## Change to the jellyfish system user
+````
+su - jellyfish
+````
+
+## Install rbenv
+
+Install rbenv as per the [rbenv install guide](https://github.com/sstephenson/rbenv), repeated below for convenience.
+
+--
+
+Check out rbenv into `~/.rbenv`.
+
+    ~~~ sh
+    $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
+    ~~~
+
+Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv`
+   command-line utility.
+
+    ~~~ sh
+    $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
+    ~~~
+
+    **Ubuntu Desktop note**: Modify your `~/.bashrc` instead of `~/.bash_profile`.
+
+    **Zsh note**: Modify your `~/.zshrc` file instead of `~/.bash_profile`.
+
+Add `rbenv init` to your shell to enable shims and autocompletion.
+
+    ~~~ sh
+    $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
+    ~~~
+
+    _Same as in previous step, use `~/.bashrc` on Ubuntu, or `~/.zshrc` for Zsh._
+
+Restart shell so PATH changes take effect and check if rbenv is setup:
+    ~~~ sh
+    $ source ~/.bash_profile 
+    $ type rbenv
+    #=> rbenv is a function
+    ~~~
+
+## Install ruby-build
+
+Install ruby-build as per the [ruby-build install guide](https://github.com/sstephenson/ruby-build), repeated below for convenience. 
+
+--
+
+Install ruby-build as an rbenv plugin, giving you access to the `rbenv install` command:
+
+```shell
+git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+```
+
+This will install the latest development version of ruby-build into the `~/.rbenv/plugins/ruby-build` directory. From that directory, you can check out a specific release tag. To update ruby-build, run `git pull` to download the latest changes.
+
+## Install Ruby, and set that as the global version
+
+Please install the version of Ruby that is indicated in .ruby-version
+
+````
+rbenv install [version.number]
+rbenv global [version.number]
+````
+
+## Install bundler
+
+````
+gem install bundler
+````
+
+## Install pg gem
+
+````
+gem install pg
+```
+
+## Check out the latest code
+
+````
+cd /home/jellyfish
+git clone https://github.com/projectjellyfish/api.git
+````
+
+## Install any gems needed
+
+````
+cd /home/jellyfish/api
+bundle install
+````
+
+## Add this data to ./.env
+
+You will need to create this file yourself (it is already in the .gitignore), the dotEnv gem uses this to to
+"create" ENVIRONMENT variables.  Alternatively, you can simply create ENVIRONMENT vars yourself.
+
+````
+DATABASE_URL=postgres://jellyfish:myPassword@localhost:5432/jellyfish_production
+CORS_ALLOW_ORIGIN=*
+DEFAULT_URL=http://jellyfish-core-url.server.com
+````
+
+## Populate the database
+
+Run the following rake commands.  You only need to run "rake sample:demo" if
+you are wanting, sample data (useful for development).  Please note that this
+rake task does not create the database or the database user (those will need
+to be created based on the DB you are using)
+
+````
+rake db:setup
+rake db:seed
+rake sample:demo
+````
+
+## Start the server (for development)
+
+````
+rails s
+````
