@@ -10,7 +10,7 @@ Open terminal and login as root:
 su -
 ```
 
-## Create Jellyfish User
+## Create Jellyfish System User
 
 Add a jellyfish system user:
 
