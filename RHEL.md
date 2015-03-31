@@ -93,14 +93,14 @@ Exit postgres:
 postgres=# /q
 ````
 
-## Change to the jellyfish system user
+## Install rbenv
+
+Change to the jellyfish system user:
 ````
 su - jellyfish
 ````
 
-## Install rbenv
-
-Install rbenv as per the [rbenv install guide](https://github.com/sstephenson/rbenv), repeated below for convenience.
+Then install rbenv as per the [rbenv install guide](https://github.com/sstephenson/rbenv), repeated below for convenience.
 
 --
 
