@@ -104,13 +104,13 @@ Install rbenv as per the [rbenv install guide](https://github.com/sstephenson/rb
 
 --
 
-Check out rbenv into `~/.rbenv`.
+Check out rbenv into `~/.rbenv`:
 
     ~~~ sh
     $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
     ~~~
 
-Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv`
+Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv`:
    command-line utility.
 
     ~~~ sh
@@ -121,7 +121,7 @@ Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv`
 
     **Zsh note**: Modify your `~/.zshrc` file instead of `~/.bash_profile`.
 
-Add `rbenv init` to your shell to enable shims and autocompletion.
+Add `rbenv init` to your shell to enable shims and autocompletion:
 
     ~~~ sh
     $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
