@@ -51,6 +51,8 @@ Install postgres:
 yum install postgresql-server
 ```
 
+Note you will most likely need to [specify](https://wiki.postgresql.org/wiki/YUM_Installation) version 9.4 of postgres at this step.
+
 From [PostgreSQL Post-Install](http://www.postgresql.org/download/linux/redhat/) guide:
 
 <table><tr><td><i>Due to policies for Red Hat family distributions, the PostgreSQL installation will not be enabled for automatic start or have the database initialized automatically. To make your database installation complete, you need to perform these two steps</i></td></tr></table>
