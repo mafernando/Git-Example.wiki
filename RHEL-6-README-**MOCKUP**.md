@@ -273,6 +273,8 @@ rake db:seed
 rake sample:demo
 ````
 
+If `rake db:setup` fails, then try editing `/var/lib/pgsql/data/pg_hba.conf` such that the auth method for all users is md5, _NOT_ ident.
+
 ## Start the server (for development)
 
 ````
