@@ -209,7 +209,7 @@ bundle install
 ````
 
 Running this may cause an error during install because of dependency issues regarding capybara-webkit.
-Am investigating if this [ThoughtBot](https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit) post contains a solution.
+Am investigating if [this ThoughtBot post](https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit) contains a solution.
 ## Add this data to ./.env
 
 You will need to create this file yourself (it is already in the .gitignore), the dotEnv gem uses this to to
