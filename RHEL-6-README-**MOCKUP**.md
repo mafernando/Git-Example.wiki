@@ -273,7 +273,7 @@ rake db:seed
 rake sample:demo
 ````
 
-If `rake db:setup` fails, then try editing `/var/lib/pgsql/data/pg_hba.conf` such that the auth method for all users is `md5`, _NOT_ `ident`.
+If `rake db:setup` fails, then try editing `/var/lib/pgsql/data/pg_hba.conf` such that the auth method for all users is `md5`, _NOT_ `ident`. Derived from [here](http://stackoverflow.com/questions/13531527/getting-authentication-failed-error-with-postgresql-from-command-line) and [here](http://serverfault.com/questions/61128/configuring-the-pg-hba-conf-file-to-allow-access-from-other-servers-to-the-datab).
 
 ## Start the server (for development)
 
