@@ -212,10 +212,42 @@ bundle install
 Running this may cause an error during install because of dependency issues regarding capybara-webkit.
 Am investigating if [this ThoughtBot post](https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit) contains a solution.
 
-If `bundle install` fails, then try [again](http://www.programering.com/a/MjN4ITNwATY.html) after running:
-````
+If `bundle install` fails, then try [again](http://www.programering.com/a/MjN4ITNwATY.html) after running the next few blocks (for CentOS 6.4):
+
+Install qt dependencies:
+```shell
 yum install libX11-devel libXext-devel libXtst-devel
-````
+yum install libxcb libxcb-devel xcb-util xcb-util-devel
+yum install flex bison gperf libicu-devel libxslt-devel ruby
+yum install libXrender-devel
+```
+
+Then download a Qt source tarball, extract and run:
+```shell
+# Change qt version number appropriately
+cd ~/Downloads
+wget http://download.qt-project.org/official_releases/qt/4.8/4.8.6/qt-everywhere-opensource-src-4.8.6.tar.gz 
+
+tar xzvf qt-everywhere-opensource-src-4.8.6.tar.gz
+cd qt-everywhere-opensource-src-4.8.6
+./configure -opensource -nomake examples -nomake tests
+# type 'yes' when prompted during install
+```
+
+Run `gmake`, but be prepared - it takes around 6+ hours.Providing `-j` option makes your build faster:
+```shell
+gmake -j
+```
+
+Now run `gmake install` - this could take up to 30 minutes:
+```shell
+gmake install
+```
+
+Finally, create qt syslink:
+```shell
+ln -s /usr/local/Trolltech/Qt-4.8.6/bin/qmake /usr/bin/qmake
+```
 
 ## Add this data to ./.env
 
