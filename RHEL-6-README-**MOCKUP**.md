@@ -161,7 +161,7 @@ Change to jellyfish system user (if not already):
 su - jellyfish
 ````
 
-Please install the version of Ruby that is indicated in Jellyfish Gemfile.
+Install version of Ruby specified in [Jellyfish Gemfile](https://github.com/projectjellyfish/api/blob/master/Gemfile#L1):
 
 ````
 rbenv install 2.2.1 # user ruby version number from jellyfish gemfile here
