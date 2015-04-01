@@ -234,7 +234,7 @@ cd qt-everywhere-opensource-src-4.8.6
 # type 'yes' when prompted during install
 ```
 
-Run `gmake`, but be prepared - it takes around 6+ hours.Providing `-j` option makes your build faster:
+Run `gmake`, but be prepared - it takes around 6+ hours. Providing `-j` option makes your build faster:
 ```shell
 gmake -j
 ```
