@@ -178,15 +178,20 @@ rbenv global 2.2.1  # user ruby version number from jellyfish gemfile here
 ## Install Bundler and Postgres Gem
 
 Change to jellyfish system user (if not already):
-````
+````shell
 su jellyfish
 ````
 
 Install [Bundler](https://github.com/bundler/bundler) and [PG](https://bitbucket.org/ged/ruby-pg/wiki/Home) gems:
-````
+````shell
 gem install bundler
 gem install pg
 ````
+
+If `gem install pg` fails, then try again after running:
+````
+````
+According to [StackOverflow](http://stackoverflow.com/questions/23283999/gemextbuilderror-error-failed-to-build-gem-native-extension-centos-6-5), Postgresql development libraries may be required depending on the OS.
 
 ## Check out the latest code
 
