@@ -154,8 +154,8 @@ This will install the latest development version of ruby-build into the `~/.rben
 Please install the version of Ruby that is indicated in .ruby-version
 
 ````
-rbenv install [version.number]
-rbenv global [version.number]
+rbenv install 2.2.1 # USE VERSION IN JELLYFISH GEMFILE
+rbenv global 2.2.1
 ````
 
 ## Install bundler
