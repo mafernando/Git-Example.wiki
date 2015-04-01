@@ -6,7 +6,7 @@
 
 Change to root (if not already):
 ````
-su - jellyfish
+su -
 ````
 
 Add a jellyfish system user:
