@@ -98,7 +98,7 @@ postgres=# GRANT ALL PRIVILEGES ON DATABASE jellyfish to jellyfish;
 Exit postgres:
 
 ````
-postgres=# /q
+postgres=# \q
 ````
 
 ## Install rbenv
