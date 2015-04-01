@@ -15,7 +15,7 @@ Add a jellyfish system user:
 sudo useradd jellyfish
 ```
 
-Unlock user by issuing the passwd command to assign a password:
+Unlock jellyfish user by issuing the passwd command to assign a password:
 
 ```shell
 passwd jellyfish
