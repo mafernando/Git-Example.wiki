@@ -95,7 +95,7 @@ postgres=# /q
 
 ## Install rbenv
 
-Change to the jellyfish system user:
+Change to jellyfish system user (if not already):
 ````
 su - jellyfish
 ````
@@ -137,6 +137,11 @@ type rbenv
 
 ## Install ruby-build
 
+Change to jellyfish system user (if not already):
+````
+su - jellyfish
+````
+
 Install ruby-build as per the [ruby-build install guide](https://github.com/sstephenson/ruby-build), repeated below for convenience. 
 
 --
@@ -151,6 +156,11 @@ This will install the latest development version of ruby-build into the `~/.rben
 
 ## Install Ruby and Set Global Version
 
+Change to jellyfish system user (if not already):
+````
+su - jellyfish
+````
+
 Please install the version of Ruby that is indicated in Jellyfish Gemfile.
 
 ````
@@ -158,17 +168,18 @@ rbenv install 2.2.1 # user ruby version number from jellyfish gemfile here
 rbenv global 2.2.1  # user ruby version number from jellyfish gemfile here
 ````
 
-## Install bundler
+## Install Bundler and Postgres Gem
 
+Change to jellyfish system user (if not already):
+````
+su - jellyfish
+````
+
+Install [Bundler](https://github.com/bundler/bundler) and [PG](https://bitbucket.org/ged/ruby-pg/wiki/Home) gems:
 ````
 gem install bundler
-````
-
-## Install pg gem
-
-````
 gem install pg
-```
+````
 
 ## Check out the latest code
 
