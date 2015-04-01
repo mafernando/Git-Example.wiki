@@ -149,9 +149,9 @@ git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 
 This will install the latest development version of ruby-build into the `~/.rbenv/plugins/ruby-build` directory. From that directory, you can check out a specific release tag. To update ruby-build, run `git pull` to download the latest changes.
 
-## Install Ruby, and set that as the global version
+## Install Ruby and Set Global Version
 
-Please install the version of Ruby that is indicated in .ruby-version
+Please install the version of Ruby that is indicated in Jellyfish Gemfile.
 
 ````
 rbenv install 2.2.1 # user ruby version number from jellyfish gemfile here
