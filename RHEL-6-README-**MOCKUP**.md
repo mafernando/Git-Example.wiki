@@ -211,6 +211,12 @@ bundle install
 
 Running this may cause an error during install because of dependency issues regarding capybara-webkit.
 Am investigating if [this ThoughtBot post](https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit) contains a solution.
+
+If `bundle install` fails, then try [again](http://www.programering.com/a/MjN4ITNwATY.html) after running:
+````
+yum install libX11-devel libXext-devel libXtst-devel
+````
+
 ## Add this data to ./.env
 
 You will need to create this file yourself (it is already in the .gitignore), the dotEnv gem uses this to to
