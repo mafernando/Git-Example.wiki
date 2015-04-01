@@ -106,34 +106,34 @@ Then install rbenv as per the [rbenv install guide](https://github.com/sstephens
 
 Check out rbenv into `~/.rbenv`:
 
-    ``` shell
-    $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
-    ```
+```shell
+git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
+```
 
 Add `~/.rbenv/bin` to your `$PATH` for access to the `rbenv` command-line utility:
 
-    ``` shell
-    $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
-    ```
+```shell
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
 
-    **Ubuntu Desktop note**: Modify your `~/.bashrc` instead of `~/.bash_profile`.
+# Ubuntu Desktop note**: Modify your `~/.bashrc` instead of `~/.bash_profile`.
 
-    **Zsh note**: Modify your `~/.zshrc` file instead of `~/.bash_profile`.
+# Zsh note**: Modify your `~/.zshrc` file instead of `~/.bash_profile`.
+```
 
 Add `rbenv init` to your shell to enable shims and autocompletion:
 
-    ``` shell
-    $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
-    ``` 
+```shell
+echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
 
-    _Same as in previous step, use `~/.bashrc` on Ubuntu, or `~/.zshrc` for Zsh._
+# _Same as in previous step, use `~/.bashrc` on Ubuntu, or `~/.zshrc` for Zsh._
+``` 
 
 Restart shell so PATH changes take effect and check if rbenv is setup:
-    ``` shell
-    $ source ~/.bash_profile 
-    $ type rbenv
-    #=> rbenv is a function
-    ``` 
+```shell
+source ~/.bash_profile 
+type rbenv
+#=> rbenv is a function
+``` 
 
 ## Install ruby-build
 
