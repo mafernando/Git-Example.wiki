@@ -2,15 +2,12 @@
 
 --
 
-## Login
-
-Open terminal and login as root:
-
-```shell
-su -
-```
-
 ## Create Jellyfish System User
+
+Change to root (if not already):
+````
+su - jellyfish
+````
 
 Add a jellyfish system user:
 
@@ -24,9 +21,14 @@ Unlock user by issuing the passwd command to assign a password:
 passwd jellyfish
 ```
 
-
 ## Install Pre-Requisites
 
+Change to root (if not already):
+````
+su - 
+````
+
+Then install pre-requisites:
 ```shell
 yum install git
 yum install gcc-c++ patch readline readline-devel zlib zlib-devel
@@ -36,6 +38,11 @@ yum install sqlite-devel
 ```
 
 ## Setup PostgreqSQL
+
+Change to root (if not already):
+````
+su -
+````
 
 Install postgres: 
 
@@ -97,7 +104,7 @@ postgres=# /q
 
 Change to jellyfish system user (if not already):
 ````
-su - jellyfish
+su jellyfish
 ````
 
 Then install rbenv as per the [rbenv install guide](https://github.com/sstephenson/rbenv), repeated below for convenience.
@@ -139,7 +146,7 @@ type rbenv
 
 Change to jellyfish system user (if not already):
 ````
-su - jellyfish
+su jellyfish
 ````
 
 Install ruby-build as per the [ruby-build install guide](https://github.com/sstephenson/ruby-build), repeated below for convenience. 
@@ -158,7 +165,7 @@ This will install the latest development version of ruby-build into the `~/.rben
 
 Change to jellyfish system user (if not already):
 ````
-su - jellyfish
+su jellyfish
 ````
 
 Install version of Ruby specified in [Jellyfish Gemfile](https://github.com/projectjellyfish/api/blob/master/Gemfile#L1):
@@ -172,7 +179,7 @@ rbenv global 2.2.1  # user ruby version number from jellyfish gemfile here
 
 Change to jellyfish system user (if not already):
 ````
-su - jellyfish
+su jellyfish
 ````
 
 Install [Bundler](https://github.com/bundler/bundler) and [PG](https://bitbucket.org/ged/ruby-pg/wiki/Home) gems:
