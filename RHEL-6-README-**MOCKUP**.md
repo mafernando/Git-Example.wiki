@@ -190,6 +190,7 @@ gem install pg
 
 If `gem install pg` fails, then try again after running:
 ````
+yum install postgresql-devel
 ````
 According to [StackOverflow](http://stackoverflow.com/questions/23283999/gemextbuilderror-error-failed-to-build-gem-native-extension-centos-6-5), Postgresql development libraries may be required depending on the OS.
 
