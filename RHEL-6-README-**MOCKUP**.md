@@ -35,6 +35,7 @@ yum install gcc-c++ patch readline readline-devel zlib zlib-devel
 yum install libyaml-devel libffi-devel openssl-devel make
 yum install bzip2 autoconf automake libtool bison iconv-devel
 yum install sqlite-devel
+yum install postgresql-devel
 ```
 
 ## Setup PostgreqSQL
