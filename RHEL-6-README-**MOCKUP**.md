@@ -71,7 +71,7 @@ service postgresql start
 
 Change to the postgres user:
 ````shell
-su - postgres
+su postgres
 ````
 
 Connect to the database server :
