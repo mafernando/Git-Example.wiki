@@ -180,7 +180,7 @@ rbenv global 2.2.1  # user ruby version number from jellyfish gemfile here
 
 Change to jellyfish system user (if not already):
 ````shell
-su jellyfish
+su - jellyfish
 ````
 
 Install [Bundler](https://github.com/bundler/bundler) and [PG](https://bitbucket.org/ged/ruby-pg/wiki/Home) gems:
